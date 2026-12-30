@@ -1,48 +1,33 @@
-# roblox-game-test
+# CrossAxis
 
-Lean Roblox game repository configured for Google Antigravity + Rokit + Rojo + Luau LSP + Selene + StyLua + Lune.
+A classic 2D side-scrolling platformer embedded inside a 3D lattice of intersecting orthogonal worlds, built for Roblox in strict vanilla Luau (`--!strict`). Press up at any Intersection Flag to orbit the camera 90° through 3D space and step directly into the perpendicular level crossing your path.
 
-## Toolchain
+![CrossAxis Screenshot](./screenshot.png)
 
-All CLI tools are pinned in [`rokit.toml`](./rokit.toml). Install or sync them with:
+- **Player Guide:** [`COGNOTIK.md`](./COGNOTIK.md)
+- **Repo & Toolchain Guide:** [`TOOLCHAIN.md`](./TOOLCHAIN.md) *(setup, `rojo serve`, Lune tests, `.rbxl` builds, and releasing)*
+- **Latest `.rbxl` Release:** [GitHub Releases](https://github.com/SimiaCryptus/crossaxis/releases)
 
-```powershell
+## Highlights
+
+- **90° Dimensional Flag Pivots:** Every flag at `(gx, gz)` exists simultaneously in horizontal slice `H(gz)` and vertical slice `V(gx)`. Rotate 90° to route around obsidian monoliths and explore perpendicular worlds.
+- **Origin Hub Promenades:** Safe marble boulevards along `H(0)` and `V(0)` with Level Gate flags launching into procedurally generated slices.
+- **Interdimensional Enemy Ecology:** Slice-bound enemies pass harmlessly through perpendicular planes, while Rift-Turtles, Wanderers, Guardians, and Crimson Hunters can cross flags to pursue you.
+- **5 Classic-Inspired Powerups:** Big Size, Bouncing Fireballs, Unlimited Multi-Jump, Super Speed, and Star Invincibility.
+- **Smooth 2D Minimap & Origin Compass:** Track your topological route and warp back to Origin Plaza `(0, 0)`.
+
+## Design & Store Docs
+
+- [`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) — Architecture, coordinate lattice invariants, and phased implementation plan
+- [`STORE_LISTING.md`](./STORE_LISTING.md) — Roblox Creator Hub metadata and tagline
+- [`idea.md`](./idea.md) & [`notes.md`](./notes.md) — Original concept and balance notes
+
+## Quick Start
+
+```bash
 rokit install
+./validate.sh
+rojo serve
 ```
 
-Included tools:
-- **Rojo** — builds `.rbxl` places and syncs files with Roblox Studio (`rojo serve`)
-- **Luau LSP** — strict Luau type checking (`luau-lsp analyze`)
-- **Selene** — Roblox-aware static analysis
-- **StyLua** — consistent Luau formatting
-- **Lune** — standalone Luau runtime for fast local unit tests
-- **Wally** — optional package manager (kept unused until external dependencies are needed)
-
-## Standard Commands
-
-| Script | Purpose |
-| ------ | ------- |
-| `.\scripts\check.ps1` | Run StyLua format check, Selene lint, Rojo sourcemap, and Luau LSP type check (pass `-DownloadTypes` once to fetch Roblox type definitions, or `-Fix` to auto-format) |
-| `.\scripts\test.ps1` | Run standalone Luau unit tests via Lune |
-| `.\scripts\build.ps1` | Generate `sourcemap.json` and build `build/game.rbxl` |
-| `.\scripts\publish.ps1 -ConfirmPublish` | Build and upload to Roblox Open Cloud (requires explicit confirmation and Open Cloud env vars) |
-| `rojo serve` | Live-sync `src/` into Roblox Studio for visual editing and playtesting |
-
-## Repository Layout
-
-```text
-.
-├── .agent/                 # Antigravity project skills
-├── AGENTS.md               # Always-on Antigravity project rules
-├── src/
-│   ├── client/             # StarterPlayerScripts (LocalScripts)
-│   ├── server/             # ServerScriptService (Server Scripts)
-│   └── shared/             # ReplicatedStorage.Shared (pure ModuleScripts)
-├── tests/                  # Lune unit tests
-├── scripts/                # Stable automation entry points
-├── default.project.json    # Rojo project mapping
-├── rokit.toml              # Pinned Roblox CLI toolchain
-├── stylua.toml             # StyLua formatting rules
-├── selene.toml             # Selene linter config
-└── .luaurc                 # Luau strict mode config
-```
+See [`TOOLCHAIN.md`](./TOOLCHAIN.md) for full Windows/Linux/macOS instructions, CI details, and Open Cloud publishing.
