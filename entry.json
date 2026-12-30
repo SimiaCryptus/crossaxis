@@ -1,0 +1,16 @@
+{
+  "id": "crossaxis",
+  "title": "CrossAxis",
+  "description": "Play a classic 2D side-scrolling platformer hidden inside a 3D grid of intersecting worlds—rotate 90 degrees at any flag to step into the perpendicular level right beside you.",
+  "tags": ["Platformer", "Procedural", "Multiplayer"],
+  "category": "roblox-game",
+  "status": "playable",
+  "players": "1–12",
+  "readme": "COGNOTIK.md",
+  "screenshots": ["screenshot.png"],
+  "author": "SimiaCryptus",
+  "order": 4,
+  "section": "games",
+  "icon": "CA",
+  "launchLabel": "Explore CrossAxis"
+}
